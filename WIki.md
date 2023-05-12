@@ -137,6 +137,57 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 ```
 
+Daarna ben ik begonnen met het maken van mijn detail page route. Ik heb hier een let id met daarin de id van de vestiging waar jij op hebt gedrukt en hiermee maak ik de URL compleet om zo gegevens van 1 bepaalde vestiging te laten zien.
+
+```js
+// Maak een route voor de detail pagina
+app.get("/detail", async (request, response) => {
+  let id = request.query.id; 
+  const uniqueUrl = url + "?id=" + id;
+
+    const data = await fetch(uniqueUrl)
+        .then((response) => response.json())
+        .catch((err) => err);
+
+    response.render("detail", data.vestigingen[0]); 
+});
+```
+
+In de data zit vestigingen en in vestigingen zit nog een array. Daarom heb ik [0] staan achter data.vestigingen om zo de gegevens van de eerste item van de array te krijgen. Als ik dit niet zou doen werkt het niet of moet ik in mijn html achter elke gegeven dat ik ophaal een [0] zetten wat meer werk is.
+
+Ook heb ik gewerkt aan de POST. Ik bouw weer een URL voor waar de gegevens heen worden gestuurd, in dit geval is het de studieplekReserveringen API. Ook heb ik een IF en ELSE om zo te checken of het werkt of niet. Werkt het niet dan wordt je gestuurd naar een error pagina en als het wel werkt wordt je gestuurd naar de succes pagina.
+
+```js
+//Hiermee reserveer ik en stuur ik data naar de API
+app.post('/success', (request, response) => {
+  //De gestuurde data gaat naar de volgende URL:
+  const postUrl = 'https://api.oba.fdnd.nl/api/v1/'
+  const url = `${postUrl}studieplekReserveringen`
+
+  const newDate = new Date(request.body.beginTijd);
+  request.body.beginTijd = newDate;
+
+  postJson(url, request.body).then((data) => {
+    let newStudiePlekReservering = { ... request.body }
+
+    //In de data zit een data.id Hiermee check ik of er een ID aanwezig is voor een studieplek dat nog niet geresereerd is.
+    if (data.data.id) {
+      response.redirect('success') 
+    } else {
+      //Als het boek al gereserveerd is dan heeft data.data.id geen id meer en krijg je dus een error message.
+      console.log("errorrrs")
+        const errormessage = `${data.message}: Mogelijk komt dit door het id die al bestaat.`;
+        const newData = {
+          error: errormessage,
+          values: newStudiePlekReservering,
+        };
+        //hiermee stuur ik de gebruiker daar de error pagina.
+        response.render("error", newData);
+      }
+      //console.log(JSON.stringify(data.id));
+  })
+})
+```
 
 ** CSS **
 

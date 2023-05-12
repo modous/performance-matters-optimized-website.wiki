@@ -193,7 +193,7 @@ app.post('/success', (request, response) => {
 
 Ik heb met mijn team besproken dat we extra gingen letten op de benamingen van de classes voor CSS. Wij wouden niet dat meerdere classes per ongeluk werden gestyled doordat we dus dezelfde classes gebruiken. Ik heb daarom express extra gelet hierop:
 
-```js
+```css
 /* DETAIL PAGE CSS */
 .detail-image{
     width: 500px;

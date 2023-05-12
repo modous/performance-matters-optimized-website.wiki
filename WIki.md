@@ -191,7 +191,39 @@ app.post('/success', (request, response) => {
 
 ** CSS **
 
+Ik heb met mijn team besproken dat we extra gingen letten op de benamingen van de classes voor CSS. Wij wouden niet dat meerdere classes per ongeluk werden gestyled doordat we dus dezelfde classes gebruiken. Ik heb daarom express extra gelet hierop:
 
+```js
+/* DETAIL PAGE CSS */
+.detail-image{
+    width: 500px;
+}
+
+.detail-h1{
+    text-align: center;
+}
+
+.detail-main{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.detail-section{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    max-width: 550px;
+    margin: auto;
+  }
+
+.detail-h1 {
+    background-color: #b40000;
+    color: white;
+    padding: 20px;
+    margin-top: 20;
+  }
+```
 
 ## Integreren
 

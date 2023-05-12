@@ -227,6 +227,7 @@ Ik heb met mijn team besproken dat we extra gingen letten op de benamingen van d
 
 ## Integreren
 
+Wij wouden eerst met zijn allen in de main gaan werken maar we kozen er later voor om in branches te gaan werken. We hadden in het begin een beetje moeite met het pullen maar daarna ging het wel.
 
 ## Testen
 
